@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presidents - G.A.T.E Student Council</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        /* Decorative Elements */
+        .floating-star {
+            position: absolute;
+            color: #FFD24A;
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .star-1 { top: 100px; left: 5%; animation-delay: 0s; }
+        .star-2 { top: 200px; right: 8%; animation-delay: 0.5s; }
+        .star-3 { top: 400px; left: 10%; animation-delay: 1s; }
+        .star-4 { top: 600px; right: 15%; animation-delay: 1.5s; }
+        .star-5 { top: 800px; left: 7%; animation-delay: 2s; }
+        .star-6 { top: 1000px; right: 12%; animation-delay: 2.5s; }
+
+        .decorative-corner {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 5px solid #FFD24A;
+            opacity: 0.3;
+        }
+
+        .corner-top-left {
+            top: 0;
+            left: 0;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 20px 0 0 0;
+        }
+
+        .corner-top-right {
+            top: 0;
+            right: 0;
+            border-left: none;
+            border-bottom: none;
+            border-radius: 0 20px 0 0;
+        }
+
+        .corner-bottom-left {
+            bottom: 0;
+            left: 0;
+            border-right: none;
+            border-top: none;
+            border-radius: 0 0 0 20px;
+        }
+
+        .corner-bottom-right {
+            bottom: 0;
+            right: 0;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 20px 0;
+        }
+
+        /* Leadership Hero Section */
+        .leadership-hero {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 60px 40px;
+            margin: 40px auto;
+            max-width: 1400px;
+            border-radius: 20px;
+            border: 4px solid #FFD24A;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leadership-hero::before {
+            content: "👑";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .leadership-hero h2 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 52px;
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .leadership-hero p {
+            color: white;
+            font-size: 22px;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        /* President Profiles - Improved Layout */
+        .president-profile {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 50px 60px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            border: 5px solid #FFD24A;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 50px;
+            align-items: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .president-profile::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 210, 74, 0.1) 0%, transparent 70%);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .president-profile:hover::before {
+            opacity: 1;
+            top: -25%;
+            right: -25%;
+        }
+
+        .president-profile:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 60px rgba(255, 210, 74, 0.3);
+        }
+
+        .president-photo-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .president-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 6px solid #FFD24A;
+            background: linear-gradient(145deg, rgba(255, 210, 74, 0.3), rgba(255, 210, 74, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .president-photo::after {
+            content: "👑";
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-size: 50px;
+            animation: crown-float 2s ease-in-out infinite;
+        }
+
+        @keyframes crown-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .president-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .president-name {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 42px;
+            margin: 0;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .president-title {
+            color: #FFD24A;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+
+        .president-grade {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .president-bio {
+            color: white;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 15px 0 0 0;
+        }
+
+        .president-achievements {
+            background: rgba(255, 210, 74, 0.1);
+            border-left: 4px solid #FFD24A;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .president-achievements h4 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 22px;
+            margin: 0 0 12px 0;
+        }
+
+        .president-achievements ul {
+            color: white;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .president-contact {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-badge {
+            background: #FFD24A;
+            color: #6c24b0;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(255, 210, 74, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(255, 210, 74, 0.5);
+        }
+
+        /* Alternate Layout */
+        .president-profile:nth-child(even) {
+            grid-template-columns: 1fr 200px;
+        }
+
+        .president-profile:nth-child(even) .president-photo-container {
+            order: 2;
+        }
+
+        .president-profile:nth-child(even) .president-info {
+            order: 1;
+            text-align: right;
+        }
+
+        .president-profile:nth-child(even) .president-achievements {
+            border-left: none;
+            border-right: 4px solid #FFD24A;
+        }
+
+        .president-profile:nth-child(even) .president-contact {
+            justify-content: flex-end;
+        }
+
+        .section-divider {
+            height: 6px;
+            background: linear-gradient(90deg, transparent, #FFD24A 20%, #FFD24A 80%, transparent);
+            margin: 80px auto;
+            max-width: 1000px;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: "⭐";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            color: #FFD24A;
+        }
+
+        .section-divider::before {
+            left: -50px;
+        }
+
+        .section-divider::after {
+            right: -50px;
+        }
+
+        /* How to Become Section */
+        .how-to-section {
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 60px;
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            border-radius: 20px;
+            border: 5px solid #FFD24A;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .decorative-circle {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 3px dashed #FFD24A;
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .circle-1 { top: -30px; left: -30px; }
+        .circle-2 { bottom: -30px; right: -30px; }
+
+        .how-to-section h2 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 48px;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .how-to-section h2::before,
+        .how-to-section h2::after {
+            content: "👑";
+            font-size: 40px;
+            margin: 0 20px;
+        }
+
+        .how-to-intro {
+            text-align: center;
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 16px;
+            border: 3px solid rgba(255, 210, 74, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #FFD24A, transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .step-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #FFD24A;
+            box-shadow: 0 15px 40px rgba(255, 210, 74, 0.2);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(145deg, #FFD24A, #f5c732);
+            color: #6c24b0;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 210, 74, 0.4);
+        }
+
+        .step-card h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 26px;
+            margin: 15px 0;
+        }
+
+        .step-card p {
+            color: white;
+            line-height: 1.7;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .requirements-box {
+            background: rgba(255, 210, 74, 0.1);
+            border: 4px solid #FFD24A;
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .requirements-box::before {
+            content: "📋";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #FFD24A;
+        }
+
+        .requirements-box h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 32px;
+            margin: 20px 0 25px 0;
+            text-align: center;
+        }
+
+        .requirements-box ul {
+            color: white;
+            font-size: 19px;
+            line-height: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .requirements-box li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .requirements-box li::marker {
+            content: "⭐ ";
+            font-size: 18px;
+        }
+
+        .note-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed #FFD24A;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .note-box p {
+            color: white;
+            font-size: 18px;
+            font-style: italic;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1024px) {
+            .president-profile,
+            .president-profile:nth-child(even) {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .president-photo-container {
+                margin: 0 auto;
+            }
+
+            .president-profile:nth-child(even) .president-info {
+                text-align: center;
+            }
+
+            .president-contact,
+            .president-profile:nth-child(even) .president-contact {
+                justify-content: center;
+            }
+
+            .president-profile:nth-child(even) .president-achievements {
+                border-right: none;
+                border-left: 4px solid #FFD24A;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-star {
+                display: none;
+            }
+        }/* Snow Effect */
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        z-index: 9999;
+        user-select: none;
+        cursor: default;
+        animation: fall linear infinite;
+        color: white;
+        opacity: 0.8;
+        font-size: 1.2em;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+
+    /* Snow Toggle Button */
+    .snow-toggle-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(145deg, #7b3ecb, #5a2496);
+        color: white;
+        border: 3px solid #FFD24A;
+        padding: 12px 20px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10000;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .snow-toggle-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(255, 210, 74, 0.4);
+        background: linear-gradient(145deg, #8b3edb, #6a2fa6);
+    }
+
+    .snow-toggle-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .snow-icon {
+        font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .snow-toggle-btn {
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+<!-- Floating Decorative Stars -->
+<div class="floating-star star-1">⭐</div>
+<div class="floating-star star-2">✨</div>
+<div class="floating-star star-3">⭐</div>
+<div class="floating-star star-4">✨</div>
+<div class="floating-star star-5">⭐</div>
+<div class="floating-star star-6">✨</div>
+
+<header class="header-with-image">
+    <img src="Gateschoollogo.png" alt="Logo" class="logo-image" onclick="location.href='Index.html'">
+    <div class="header-text-wrapper">
+        <img src="President-header.png" alt="Presidents" class="header-text-image" onclick="location.href='Index.html'" style="width: 600px;">
+    </div>
+</header>
+
+<nav class="nav-bar">
+    <button class="nav-button hover-underline" onclick="location.href='Index.html'" style="margin-left: 5px;">Home</button>
+    <button class="nav-button hover-underline" onclick="location.href='About_Us.html'" style="margin-left: 5px;">About Us</button>
+    <button class="nav-button hover-underline" onclick="location.href='Presidents.html'" style="margin-left: 5px;">Presidents</button>
+    <button class="nav-button hover-underline" onclick="location.href='Announcements.html'" style="margin-left: 5px;">Announcements</button>
+    <button class="nav-button hover-underline" onclick="location.href='Events.html'" style="margin-left: 5px;">Events</button>
+    <button class="nav-button hover-underline" onclick="location.href='Contact.html'" style="margin-left: 5px;">Contact</button>
+     <button class="nav-button hover-underline" onclick="location.href='singh-up.html'" style="margin-left: 5px;">Sign up</button>
+</nav>
+
+<section class="hero">
+    <h2 style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">Leadership Team</h2>
+    <p>Meet the dedicated leaders guiding G.A.T.E. Student Council with vision, passion, and commitment.</p>
+</section>
+
+<!-- Leadership Hero -->
+<div class="leadership-hero">
+    <h2>Our Leadership</h2>
+    <p>
+        These exceptional students don't just hold titles—they inspire change, amplify student voices, 
+        and work tirelessly to make G.A.T.E. an incredible place for everyone. They lead by example, 
+        demonstrate excellence in thought and action, and embody the values of our school community.
+    </p>
+</div>
+
+<!-- President Profiles -->
+<div class="content-section">
+    <div class="president-profile">
+        <div class="president-photo-container">
+            <div class="president-photo">👤</div>
+        </div>
+        <div class="president-info">
+            <h3 class="president-name">[Student Name]</h3>
+            <p class="president-title">President</p>
+            <p class="president-grade">Grade 12 | Class of 2026</p>
+            <p class="president-bio">
+                [Write a comprehensive and inspiring bio here. Share their journey to becoming president, 
+                their vision for the school year, what motivates them to serve, their leadership philosophy, 
+                memorable moments from their time on council, hobbies and interests outside of school, 
+                and advice for students who aspire to leadership positions. Make it personal and engaging!]
+            </p>
+            <div class="president-achievements">
+                <h4>Key Achievements & Initiatives</h4>
+                <ul>
+                    <li>Led successful Spirit Week with record student participation</li>
+                    <li>Organized fundraiser that raised $5,000 for school programs</li>
+                    <li>Established monthly student feedback sessions with administration</li>
+                    <li>Created mentorship program connecting upperclassmen with freshmen</li>
+                </ul>
+            </div>
+            <div class="president-contact">
+                <span class="contact-badge">📧 Email Open</span>
+                <span class="contact-badge">💬 Office Hours: Mon/Wed 3-4pm</span>
+                <span class="contact-badge">🎯 Strategic Planning</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="president-profile">
+        <div class="president-photo-container">
+            <div class="president-photo">👤</div>
+        </div>
+        <div class="president-info">
+            <h3 class="president-name">[Student Name]</h3>
+            <p class="president-title">Vice President</p>
+            <p class="president-grade">Grade 11 | Class of 2027</p>
+            <p class="president-bio">
+                [Share their story of leadership, their collaborative approach to working with the president, 
+                specific responsibilities they oversee, passion for student advocacy, extracurricular activities, 
+                future goals, how they balance academics and council duties, and what makes them excited about 
+                serving the student body. Include personal touches that make them relatable!]
+            </p>
+            <div class="president-achievements">
+                <h4>Key Achievements & Initiatives</h4>
+                <ul>
+                    <li>Coordinated volunteer program with 150+ student participants</li>
+                    <li>Launched school-wide sustainability initiative</li>
+                    <li>Revamped new student orientation program</li>
+                    <li>Established partnerships with local businesses for student discounts</li>
+                </ul>
+            </div>
+            <div class="president-contact">
+                <span class="contact-badge">📧 Available for Questions</span>
+                <span class="contact-badge">🎊 Event Coordination</span>
+                <span class="contact-badge">🤝 Student Outreach</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="president-profile">
+        <div class="president-photo-container">
+            <div class="president-photo">👤</div>
+        </div>
+        <div class="president-info">
+            <h3 class="president-name">[Student Name]</h3>
+            <p class="president-title">Secretary</p>
+            <p class="president-grade">Grade 10 | Class of 2028</p>
+            <p class="president-bio">
+                [Describe their organizational prowess and attention to detail, how they keep the council running smoothly, 
+                their communication skills, involvement in documenting council achievements, other interests and talents, 
+                why transparency and record-keeping matter to them, and how they ensure every student voice is heard and 
+                recorded. Make it personal and show their dedication!]
+            </p>
+            <div class="president-achievements">
+                <h4>Key Achievements & Initiatives</h4>
+                <ul>
+                    <li>Digitized all council records for easy access</li>
+                    <li>Created monthly newsletter reaching 800+ students</li>
+                    <li>Implemented meeting minutes sharing system</li>
+                    <li>Developed comprehensive council handbook for new members</li>
+                </ul>
+            </div>
+            <div class="president-contact">
+                <span class="contact-badge">📝 Meeting Notes</span>
+                <span class="contact-badge">📢 Communications</span>
+                <span class="contact-badge">📋 Documentation</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- How to Become a President Section -->
+<div class="how-to-section">
+    <div class="decorative-corner corner-top-left"></div>
+    <div class="decorative-corner corner-top-right"></div>
+    <div class="decorative-corner corner-bottom-left"></div>
+    <div class="decorative-corner corner-bottom-right"></div>
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+
+    <h2>How to Become a President</h2>
+    <p class="how-to-intro">
+        Interested in leading the Student Council? Running for president is an incredible opportunity to make 
+        a lasting impact on our school. Here's everything you need to know about the election process and 
+        what it takes to become a leader at G.A.T.E.
+    </p>
+
+    <div class="steps-container">
+        <div class="step-card">
+            <span class="step-number">1</span>
+            <h3>Meet Requirements</h3>
+            <p>Ensure you meet all eligibility criteria including attendance standards, behavior expectations, and council commitment requirements.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">2</span>
+            <h3>Get Nominated</h3>
+            <p>Collect the required number of student signatures to officially enter the race. This shows you have initial support from your peers.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">3</span>
+            <h3>Develop Platform</h3>
+            <p>Create a compelling vision for the school year. What changes do you want to make? What events will you organize? Be specific and realistic.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">4</span>
+            <h3>Campaign</h3>
+            <p>Design posters, create social media content, and connect with students. Share your ideas and listen to what matters to your classmates.</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">5</span>
+            <h3>Deliver Speech</h3>
+            <p>Present your vision to the entire student body. Be authentic, passionate, and clear about your goals. This is your moment to shine!</p>
+        </div>
+
+        <div class="step-card">
+            <span class="step-number">6</span>
+            <h3>Election & Transition</h3>
+            <p>Students vote, results are announced, and winners begin working with current officers to ensure a smooth leadership transition.</p>
+        </div>
+    </div>
+
+    <div class="requirements-box">
+        <h3>Eligibility Requirements</h3>
+        <ul>
+            <li><strong>Must</strong> be a currently enrolled student at G.A.T.E.</li>
+            <li>Optional: Have a teachers recomandation letter.</li>
+            <li>You are <strong>Willing</strong> to show communication, leadership, and organizational skills</li>
+            <li>Ability to balance academic responsibilities with council duties</li>
+            <li>Passion for making a positive difference in the school community</li>
+        </ul>
+
+        <div class="note-box">
+            <p>
+                <strong>📌 Important Note:</strong> Specific requirements, nomination deadlines, and election 
+                procedures may vary by year. Contact the Student Council advisor or check with school 
+                administration for complete details about the current nomination and election process. 
+                Information sessions are typically held in April for May elections.
+            </p>
+        </div>
+    </div>
+</div>
+
+<footer style="margin-top: 80px;">
+    <p style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">© G.A.T.E Student Council · Student-run · Unofficial Website</p>
+</footer>
+
+<script src="script.js" defer></script>
+<!-- Snow Toggle Button -->
+<button class="snow-toggle-btn" id="snowToggle" onclick="toggleSnow()">
+    <span class="snow-icon">❄️</span>
+    <span id="snowBtnText">Snow ON</span>
+</button>
+<script>
+// Snow Effect Script
+let snowEnabled = true;
+let snowInterval;
+
+function createSnowflake() {
+    if (!snowEnabled) return;
+    
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    snowflake.innerHTML = '❄';
+    snowflake.style.left = Math.random() * window.innerWidth + 'px';
+    snowflake.style.animationDuration = Math.random() * 5 + 8 + 's'; // 8-13 seconds (moderate speed)
+    snowflake.style.opacity = Math.random() * 0.6 + 0.3; // 0.3 to 0.9 opacity
+    snowflake.style.fontSize = Math.random() * 10 + 14 + 'px'; // 14-24px size
+    
+    document.getElementById('snowContainer').appendChild(snowflake);
+    
+    // Remove snowflake after animation completes
+    setTimeout(() => {
+        snowflake.remove();
+    }, parseFloat(snowflake.style.animationDuration) * 1000);
+}
+
+function startSnow() {
+    snowInterval = setInterval(createSnowflake, 200); // Create snowflake every 200ms
+}
+
+function stopSnow() {
+    clearInterval(snowInterval);
+    // Remove all existing snowflakes
+    const container = document.getElementById('snowContainer');
+    if (container) {
+        container.innerHTML = '';
+    }
+}
+
+function toggleSnow() {
+    snowEnabled = !snowEnabled;
+    const btnText = document.getElementById('snowBtnText');
+    const btn = document.getElementById('snowToggle');
+    
+    if (snowEnabled) {
+        btnText.textContent = 'Snow ON';
+        btn.style.background = 'linear-gradient(145deg, #7b3ecb, #5a2496)';
+        startSnow();
+    } else {
+        btnText.textContent = 'Snow OFF';
+        btn.style.background = 'linear-gradient(145deg, #5a2496, #4a1f6d)';
+        stopSnow();
+    }
+}
+
+// Initialize snow on page load
+if (snowEnabled) {
+    startSnow();
+}
+</script>
+
+<!-- Snow Container -->
+<div id="snowContainer"></div>
+</body>
+</html>

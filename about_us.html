@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - G.A.T.E Student Council</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional Sparkle Trail */
+.sparkle-trail {
+    position: absolute;
+    color: #FFD24A;
+    font-size: 18px;
+    animation: sparkleTrail 3s ease-in-out infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes sparkleTrail {
+    0% { opacity: 0; transform: translateY(0) scale(0.5); }
+    50% { opacity: 0.8; transform: translateY(-30px) scale(1); }
+    100% { opacity: 0; transform: translateY(-60px) scale(0.5); }
+}
+
+.trail-1 { top: 300px; left: 12%; animation-delay: 0.5s; }
+.trail-2 { top: 600px; right: 18%; animation-delay: 1.2s; }
+.trail-3 { top: 900px; left: 20%; animation-delay: 1.9s; }
+.trail-4 { top: 1200px; right: 15%; animation-delay: 2.6s; }
+
+/* Decorative Circles */
+.decorative-circle-small {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 3px dashed #FFD24A;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: rotateCircle 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotateCircle {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.circle-s1 { top: 400px; left: 5%; animation-delay: 0s; }
+.circle-s2 { top: 700px; right: 8%; animation-delay: 5s; }
+.circle-s3 { top: 1000px; left: 10%; animation-delay: 10s; }
+
+/* Enhanced Value Items */
+.value-item::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #FFD24A, transparent, #FFD24A);
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.value-item:hover::before {
+    opacity: 0.3;
+}
+
+/* Content Box Enhancement */
+.content-box::before {
+    content: "⭐";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 30px;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.content-box:hover::before {
+    opacity: 0.5;
+    transform: rotate(360deg);
+}
+        .about-hero-section {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 60px 40px;
+            margin: 40px auto;
+            max-width: 1400px;
+            border-radius: 20px;
+            border: 4px solid #FFD24A;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        .about-hero-section h2 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 52px;
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .about-hero-section p {
+            color: white;
+            font-size: 22px;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+
+        .two-column-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .content-box {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 40px;
+            border-radius: 18px;
+            border-left: 6px solid #FFD24A;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+        }
+
+        .content-box h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 36px;
+            margin: 0 0 20px 0;
+        }
+
+        .content-box p {
+            color: white;
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .full-width-box {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 50px;
+            border-radius: 18px;
+            border: 3px solid #FFD24A;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            margin-bottom: 60px;
+        }
+
+        .full-width-box h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 42px;
+            margin: 0 0 25px 0;
+            text-align: center;
+        }
+
+        .full-width-box p {
+            color: white;
+            font-size: 19px;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .value-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .value-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .value-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .value-item h4 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 24px;
+            margin: 0 0 10px 0;
+        }
+
+        .value-item p {
+            color: white;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .section-divider {
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #FFD24A, transparent);
+            margin: 80px auto;
+            max-width: 800px;
+            border-radius: 3px;
+        }
+
+        .team-section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .team-section-header h2 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 48px;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .team-section-header p {
+            color: white;
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* NEW STUDENT PROFILE STYLES - NOT CARDS */
+        .student-profile {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 40px 50px;
+            margin-bottom: 30px;
+            border-radius: 18px;
+            border-left: 8px solid #FFD24A;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 35px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .student-profile:hover {
+            transform: translateX(10px);
+            box-shadow: 0 20px 50px rgba(255, 210, 74, 0.25);
+        }
+
+        .student-profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #FFD24A;
+            background: rgba(255, 210, 74, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            flex-shrink: 0;
+        }
+
+        .student-profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .student-name {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 36px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .student-position {
+            color: #FFD24A;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .student-grade {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .student-bio {
+            color: white;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 10px 0 0 0;
+        }
+
+        .student-contact {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .contact-badge {
+            background: rgba(255, 210, 74, 0.2);
+            border: 2px solid #FFD24A;
+            color: #FFD24A;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Alternate layout for variety */
+        .student-profile:nth-child(even) {
+            grid-template-columns: 1fr auto;
+            border-left: none;
+            border-right: 8px solid #FFD24A;
+        }
+
+        .student-profile:nth-child(even):hover {
+            transform: translateX(-10px);
+        }
+
+        .student-profile:nth-child(even) .student-profile-photo {
+            order: 2;
+        }
+
+        .student-profile:nth-child(even) .student-profile-info {
+            order: 1;
+            text-align: right;
+        }
+
+        .student-profile:nth-child(even) .student-contact {
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 1024px) {
+            .two-column-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .student-profile {
+                grid-template-columns: 1fr;
+                text-align: center;
+                border-left: none;
+                border-top: 8px solid #FFD24A;
+            }
+
+            .student-profile:nth-child(even) {
+                grid-template-columns: 1fr;
+                border-right: none;
+                border-top: 8px solid #FFD24A;
+            }
+
+            .student-profile-photo {
+                margin: 0 auto;
+            }
+
+            .student-profile-info {
+                text-align: center;
+            }
+
+            .student-profile:nth-child(even) .student-profile-info {
+                text-align: center;
+            }
+
+            .student-contact {
+                justify-content: center;
+            }
+
+            .student-profile:nth-child(even) .student-contact {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .student-profile-photo {
+                width: 120px;
+                height: 120px;
+                font-size: 50px;
+            }
+
+            .student-name {
+                font-size: 28px;
+            }
+        }
+        /* Floating Crowns */
+.floating-crown {
+    position: absolute;
+    font-size: 45px;
+    animation: crownFloat 6s ease-in-out infinite;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+@keyframes crownFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-35px) rotate(15deg) scale(1.15); }
+}
+
+.crown-1 { top: 220px; left: 4%; animation-delay: 0s; }
+.crown-2 { top: 520px; right: 6%; animation-delay: 1.5s; }
+.crown-3 { top: 820px; left: 8%; animation-delay: 3s; }
+.crown-4 { top: 1120px; right: 5%; animation-delay: 4.5s; }
+
+/* Twinkling Stars Background */
+.twinkle-star {
+    position: absolute;
+    color: #FFD24A;
+    font-size: 18px;
+    animation: twinkle 2.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.tw-1 { top: 150px; left: 8%; animation-delay: 0.1s; }
+.tw-2 { top: 280px; right: 10%; animation-delay: 0.4s; }
+.tw-3 { top: 420px; left: 14%; animation-delay: 0.7s; }
+.tw-4 { top: 580px; right: 12%; animation-delay: 1s; }
+.tw-5 { top: 720px; left: 9%; animation-delay: 1.3s; }
+.tw-6 { top: 880px; right: 15%; animation-delay: 1.6s; }
+.tw-7 { top: 1020px; left: 11%; animation-delay: 1.9s; }
+.tw-8 { top: 1180px; right: 8%; animation-delay: 2.2s; }
+
+/* Shooting Stars */
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, #FFD24A, transparent);
+    animation: shoot 4s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes shoot {
+    0% { opacity: 0; transform: translateX(0) translateY(0); }
+    10% { opacity: 1; }
+    90% { opacity: 0; }
+    100% { opacity: 0; transform: translateX(300px) translateY(100px); }
+}
+
+.shoot-1 { top: 200px; left: 10%; animation-delay: 0s; }
+.shoot-2 { top: 500px; left: 20%; animation-delay: 2s; }
+.shoot-3 { top: 800px; left: 15%; animation-delay: 4s; }
+.shoot-4 { top: 1100px; left: 25%; animation-delay: 6s; }
+
+/* Magic Wands */
+.magic-wand {
+    position: absolute;
+    font-size: 32px;
+    animation: wandWave 5s ease-in-out infinite;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+@keyframes wandWave {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    25% { transform: rotate(15deg) translateY(-10px); }
+    75% { transform: rotate(-15deg) translateY(-10px); }
+}
+
+.wand-1 { top: 350px; left: 6%; animation-delay: 0s; }
+.wand-2 { top: 680px; right: 7%; animation-delay: 2s; }
+.wand-3 { top: 1010px; left: 9%; animation-delay: 4s; }
+
+/* Glowing Orbs - More of them */
+.glow-orb {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 210, 74, 0.4), rgba(255, 210, 74, 0.05));
+    animation: glowPulse 3s ease-in-out infinite;
+    pointer-events: none;
+    filter: blur(5px);
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.3); }
+}
+
+.gorb-1 { top: 280px; left: 5%; animation-delay: 0s; }
+.gorb-2 { top: 480px; right: 8%; animation-delay: 1s; }
+.gorb-3 { top: 680px; left: 12%; animation-delay: 2s; }
+.gorb-4 { top: 880px; right: 6%; animation-delay: 3s; }
+.gorb-5 { top: 1080px; left: 10%; animation-delay: 4s; }
+
+/* Zigzag Lines */
+.zigzag-line {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 3px solid #FFD24A;
+    opacity: 0.15;
+    animation: zigzagMove 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes zigzagMove {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(20px, -20px) rotate(90deg); }
+    50% { transform: translate(0, -40px) rotate(180deg); }
+    75% { transform: translate(-20px, -20px) rotate(270deg); }
+}
+
+.zig-1 { top: 320px; left: 7%; animation-delay: 0s; }
+.zig-2 { top: 620px; right: 9%; animation-delay: 2s; }
+.zig-3 { top: 920px; left: 13%; animation-delay: 4s; }
+
+/* Enhanced Student Profile Glow */
+.student-profile::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    background: linear-gradient(45deg, #FFD24A, transparent, #FFD24A, transparent);
+    border-radius: 18px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+    animation: borderGlow 3s linear infinite;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.student-profile:hover::after {
+    opacity: 0.2;
+}
+
+/* Decorative Dots Pattern */
+.dot-pattern {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #FFD24A;
+    border-radius: 50%;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.dp-1 { top: 190px; left: 16%; }
+.dp-2 { top: 210px; left: 18%; }
+.dp-3 { top: 190px; left: 20%; }
+.dp-4 { top: 490px; right: 14%; }
+.dp-5 { top: 510px; right: 16%; }
+.dp-6 { top: 490px; right: 18%; }
+.dp-7 { top: 790px; left: 17%; }
+.dp-8 { top: 810px; left: 19%; }
+.dp-9 { top: 790px; left: 21%; }
+
+/* Spiral Effect */
+.spiral {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 4px dashed #FFD24A;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: spiral 15s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes spiral {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+.spiral-1 { top: 400px; left: 3%; animation-delay: 0s; }
+.spiral-2 { top: 750px; right: 4%; animation-delay: 5s; }
+.spiral-3 { top: 1100px; left: 5%; animation-delay: 10s; }
+
+@media (max-width: 768px) {
+    .floating-crown, .twinkle-star, .shooting-star, .magic-wand,
+    .glow-orb, .zigzag-line, .dot-pattern, .spiral {
+        display: none;
+    }
+}/* Snow Effect */
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        z-index: 9999;
+        user-select: none;
+        cursor: default;
+        animation: fall linear infinite;
+        color: white;
+        opacity: 0.8;
+        font-size: 1.2em;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+
+    /* Snow Toggle Button */
+    .snow-toggle-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(145deg, #7b3ecb, #5a2496);
+        color: white;
+        border: 3px solid #FFD24A;
+        padding: 12px 20px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10000;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .snow-toggle-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(255, 210, 74, 0.4);
+        background: linear-gradient(145deg, #8b3edb, #6a2fa6);
+    }
+
+    .snow-toggle-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .snow-icon {
+        font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .snow-toggle-btn {
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <!-- Additional Sparkle Trail -->
+<div class="sparkle-trail trail-1">✨</div>
+<div class="sparkle-trail trail-2">💫</div>
+<div class="sparkle-trail trail-3">✨</div>
+<div class="sparkle-trail trail-4">💫</div>
+
+<!-- Small Decorative Circles -->
+<div class="decorative-circle-small circle-s1"></div>
+<div class="decorative-circle-small circle-s2"></div>
+<div class="decorative-circle-small circle-s3"></div>
+<header class="header-with-image">
+    <img src="Gateschoollogo.png" alt="Logo" class="logo-image" onclick="location.href='Index.html'">
+    <div class="header-text-wrapper">
+        <img src="About-Us.png" alt="About Us" class="header-text-image" onclick="location.href='Index.html'">
+    </div>
+</header>
+<!-- Floating Crowns -->
+<div class="floating-crown crown-1">👑</div>
+<div class="floating-crown crown-2">👑</div>
+<div class="floating-crown crown-3">👑</div>
+<div class="floating-crown crown-4">👑</div>
+
+<!-- Twinkling Stars -->
+<div class="twinkle-star tw-1">⭐</div>
+<div class="twinkle-star tw-2">✨</div>
+<div class="twinkle-star tw-3">⭐</div>
+<div class="twinkle-star tw-4">✨</div>
+<div class="twinkle-star tw-5">⭐</div>
+<div class="twinkle-star tw-6">✨</div>
+<div class="twinkle-star tw-7">⭐</div>
+<div class="twinkle-star tw-8">✨</div>
+
+<!-- Shooting Stars -->
+<div class="shooting-star shoot-1"></div>
+<div class="shooting-star shoot-2"></div>
+<div class="shooting-star shoot-3"></div>
+<div class="shooting-star shoot-4"></div>
+
+<!-- Magic Wands -->
+<div class="magic-wand wand-1">🪄</div>
+<div class="magic-wand wand-2">🪄</div>
+<div class="magic-wand wand-3">🪄</div>
+
+<!-- Glowing Orbs -->
+<div class="glow-orb gorb-1"></div>
+<div class="glow-orb gorb-2"></div>
+<div class="glow-orb gorb-3"></div>
+<div class="glow-orb gorb-4"></div>
+<div class="glow-orb gorb-5"></div>
+
+<!-- Zigzag Lines -->
+<div class="zigzag-line zig-1"></div>
+<div class="zigzag-line zig-2"></div>
+<div class="zigzag-line zig-3"></div>
+
+<!-- Dot Pattern -->
+<div class="dot-pattern dp-1"></div>
+<div class="dot-pattern dp-2"></div>
+<div class="dot-pattern dp-3"></div>
+<div class="dot-pattern dp-4"></div>
+<div class="dot-pattern dp-5"></div>
+<div class="dot-pattern dp-6"></div>
+<div class="dot-pattern dp-7"></div>
+<div class="dot-pattern dp-8"></div>
+<div class="dot-pattern dp-9"></div>
+
+<!-- Spiral Effect -->
+<div class="spiral spiral-1"></div>
+<div class="spiral spiral-2"></div>
+<div class="spiral spiral-3"></div>
+
+<nav class="nav-bar" style="background-color: #6c24b0; margin-top: -15px;">
+    <button class="nav-button hover-underline" onclick="location.href='Index.html'" style="margin-left: 5px;">Home</button>
+    <button class="nav-button hover-underline" onclick="location.href='About_Us.html'" style="margin-left: 5px;">About Us</button>
+    <button class="nav-button hover-underline" onclick="location.href='Presidents.html'" style="margin-left: 5px;">Presidents</button>
+    <button class="nav-button hover-underline" onclick="location.href='Announcements.html'"style="margin-left: 5px;">Announcements</button>
+    <button class="nav-button hover-underline" onclick="location.href='Events.html'" style="margin-left: 5px;">Events</button>
+    <button class="nav-button hover-underline" onclick="location.href='Contact.html'" style="margin-left: 5px;">Contact</button>
+    <button class="nav-button hover-underline" onclick="location.href='singh-up.html'" style="margin-left: 5px;">Sign up</button>
+</nav>
+
+<section class="hero">
+    <h2 style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">About Us</h2>
+    <p style="font-size: x-large;">Learn about who we are, what we stand for, and the students making it all happen.</p>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- Twinkling Stars -->
+<div class="twinkle-star tw-1">⭐</div>
+<div class="twinkle-star tw-2">✨</div>
+<div class="twinkle-star tw-3">⭐</div>
+<div class="twinkle-star tw-4">✨</div>
+<div class="twinkle-star tw-5">⭐</div>
+<div class="twinkle-star tw-6">✨</div>
+<div class="twinkle-star tw-7">⭐</div>
+<div class="twinkle-star tw-8">✨</div>
+
+<!-- HERO INTRO -->
+<div class="about-hero-section">
+    <h2>Who We Are</h2>
+    <p>
+        The G.A.T.E. Student Council is more than just a club—we are the voice of the student body. 
+        We're a diverse group of dedicated students who believe in making our school a better place for everyone. 
+        Through leadership, collaboration, and a genuine passion for our community, we work to create meaningful 
+        experiences and positive change at G.A.T.E.
+    </p>
+</div>
+
+<!-- TWO COLUMN CONTENT -->
+<div class="content-section">
+    <div class="two-column-layout">
+        <div class="content-box">
+            <h3>🎯 Our Mission</h3>
+            <p style="font-family:'Times New Roman', Times, serif">
+                Our mission is to help students take an active role in our school community.
+                 We work to build leadership, encourage school spirit, and make sure that every student's voice matters.
+                By organizing events, supporting Students, and working together with faculty, we aim to improve the G.A.T.E. experience for everyone.
+            </p>
+        </div>
+
+        <div class="content-box">
+            <h3>👁️ Our Vision</h3>
+            <p>
+                We envision a school where students are active participants in shaping their educational experience. 
+                A place where leadership opportunities are accessible to all, where diverse voices are celebrated, 
+                and where school spirit thrives. We're building a legacy of excellence, inclusion, and community.
+            </p>
+        </div>
+    </div>
+
+    <!-- WHAT WE DO -->
+    <div class="full-width-box">
+        <h3>What We Do</h3>
+        <p>
+            The Student Council is involved in every aspect of school life. We plan and execute school-wide events 
+            like Spirit Week and assemblies, coordinate fundraisers to support school programs, advocate for student 
+            needs and concerns with administration, organize community service projects, and create opportunities 
+            for student leadership and involvement. Everything we do is driven by one question: How can we make 
+            the G.A.T.E. experience better for everyone?
+        </p>
+
+        <div class="values-grid">
+            <div class="value-item">
+                <div class="value-icon">💪</div>
+                <h4>Leadership</h4>
+                <p>We develop real-world skills through hands-on experience in planning, organizing, and decision-making.</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon">🤝</div>
+                <h4>Collaboration</h4>
+                <p>We work together across grades, backgrounds, and perspectives to achieve our goals.</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon">🎉</div>
+                <h4>School Spirit</h4>
+                <p>We create events that build pride, excitement, and a sense of belonging.</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon">🗣️</div>
+                <h4>Student Voice</h4>
+                <p>We ensure that student opinions and ideas are heard by our student council.</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon">🌟</div>
+                <h4>Excellence</h4>
+                <p>We strive for quality in everything we do, from event planning, to communication, to service.</p>
+            </div>
+
+            <div class="value-item">
+                <div class="value-icon">❤️</div>
+                <h4>Inclusivity</h4>
+                <p>We create a welcoming environment where every student feels valued and represented.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY IT MATTERS -->
+    <div class="two-column-layout">
+        <div class="content-box">
+            <h3>☀️ Why It Matters</h3>
+            <p>
+                Student Council isn't just about planning dances and selling candy. It's about building a 
+                community where students have agency over their school experience. The skills we develop—
+                leadership, communication, problem-solving—extend far beyond high school. We're creating 
+                future leaders, engaged citizens, and confident individuals.
+            </p>
+        </div>
+
+        <div class="content-box">
+            <h3>🚀 Join Us!</h3>
+            <p>
+                You don't have to be on the council to make a difference. Attend our monthly meetings, 
+                volunteer for events, share your ideas, or run for office next election season. Every 
+                student has something valuable to contribute. Together, we can make G.A.T.E. an incredible 
+                place to learn, grow, and thrive.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Twinkling Stars -->
+<div class="twinkle-star tw-1">⭐</div>
+<div class="twinkle-star tw-2">✨</div>
+<div class="twinkle-star tw-3">⭐</div>
+<div class="twinkle-star tw-4">✨</div>
+<div class="twinkle-star tw-5">⭐</div>
+<div class="twinkle-star tw-6">✨</div>
+<div class="twinkle-star tw-7">⭐</div>
+<div class="twinkle-star tw-8">✨</div>
+
+<div class="section-divider"></div>
+
+<!-- TEAM MEMBERS SECTION -->
+<div class="content-section">
+    <div class="team-section-header">
+        <h2>Meet Our Council Members</h2>
+        <p>
+            The passionate students who lead, organize, and represent the voice of G.A.T.E. 
+            Get to know the people working hard to make our school amazing.
+        </p>
+    </div>
+
+    <!-- STUDENT PROFILES - IMPROVED LAYOUT -->
+    <div class="student-profile">
+        <div class="student-profile-photo">👤</div>
+        <div class="student-profile-info">
+            <h3 class="student-name">[Student Name]</h3>
+            <p class="student-position">President</p>
+            <p class="student-grade">Grade 10 | Class of 2026-2027</p>
+            <p class="student-bio">
+                [Write a detailed bio here about this student. Include their interests, why they joined Student Council, 
+                their goals for the school year, hobbies, favorite subjects, what makes them passionate about leadership, 
+                and what they hope to accomplish. Make it personal and engaging!]
+            </p>
+            <div class="student-contact">
+                <span class="contact-badge">📧 Available for Questions</span>
+                <span class="contact-badge">💬 Office Hours: Mon/Wed 3-4pm</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="student-profile">
+        <div class="student-profile-photo">👤</div>
+        <div class="student-profile-info">
+            <h3 class="student-name">[Student Name]</h3>
+            <p class="student-position">Vice President</p>
+            <p class="student-grade">Grade 7 | Class of 2026-2027</p>
+            <p class="student-bio">
+                [Write a detailed bio here about this student. Share their vision for the school, their leadership 
+                experience, what drives them to serve on the council, extracurricular activities they're involved in, 
+                and how students can connect with them. Make it relatable and inspiring!]
+            </p>
+            <div class="student-contact">
+                <span class="contact-badge">📧 Email Open</span>
+                <span class="contact-badge">🎯 Event Planning Lead</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="student-profile">
+        <div class="student-profile-photo"><img src="Aarav-GATE-Pic-removebg-preview.png" style="width: 170px; margin-top: -30px; margin-bottom: 9.5px;"></div>
+        <div class="student-profile-info">
+            <h3 class="student-name">Aarav Singh</h3>
+            <p class="student-position">Web Designer + Developer</p>
+            <p class="student-grade">Grade 5 | Class of 2026-2027</p>
+            <p class="student-bio">
+                Hi, I'm Aarav Singh, the Student Council Technician. I handle all the technical elements of our
+                events and meetings, making sure that everything runs smoothly behind the scenes. I'm passionate about
+                technology and love finding creative solutions to challenges. When I'm not working
+                on council projects, I enjoy coding, gaming, and exploring new techy stuff. I'm excited to use
+                my skills to enhance our school's student council websites and make our events unforgettable!
+            </p>
+            <div class="student-contact">
+                <span class="contact-badge">📝 Meeting Notes</span>
+                <span class="contact-badge">📢 Communications Team</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="student-profile">
+        <div class="student-profile-photo">👤</div>
+        <div class="student-profile-info">
+            <h3 class="student-name">Rohith Yuvaraj</h3>
+            <p class="student-position">Ideator</p>
+            <p class="student-grade">Grade 6 | Class of 2026-2027</p>
+            <p class="student-bio">
+                Hello,I am Rohith Yuvaraj like to play sports like soccer, basketball, and Volleyball.
+                 I also like to play video games such as Roblox, Minecraft, Pokemon, and geometry dash but i'm not that good at geometry dash. If I could describe myself I would say, I'm pretty smart, athletic, competitive, and chill. I can help the school and add cool and chill things to our student council.
+
+            </p>
+            <div class="student-contact">
+                <span class="contact-badge">💰 Cool Ideas</span>
+                <span class="contact-badge">📊 Very creative</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="student-profile">
+        <div class="student-profile-photo">👤</div>
+        <div class="student-profile-info">
+            <h3 class="student-name">[Student Name]</h3>
+            <p class="student-position">Events Coordinator</p>
+            <p class="student-grade">Grade 6 | Class of 2026-2027</p>
+            <p class="student-bio">
+                [Describe this student's creativity and energy in planning school events, their favorite events 
+                they've helped organize, what inspires their event ideas, other talents like design or music, and 
+                how they bring the student body together through memorable experiences.]
+            </p>
+            <div class="student-contact">
+                <span class="contact-badge">🎊 Event Ideas Welcome</span>
+                <span class="contact-badge">🎭 Spirit Week Lead</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="student-profile">
+        <div class="student-profile-photo">👤</div>
+        <div class="student-profile-info">
+            <h3 class="student-name">[Student Name]</h3>
+            <p class="student-position">Social Media Manager</p>
+            <p class="student-grade">Grade 6 | Class of 2026-2027</p>
+            <p class="student-bio">
+                [Tell about this student's role in keeping everyone informed through social media, their creative 
+                approach to content creation, how they use platforms to engage students, tech skills, photography 
+                or videography interests, and why they think digital communication is crucial for student engagement.]
+            </p>
+            <div class="student-contact">
+                <span class="contact-badge">📱 Follow Us!</span>
+                <span class="contact-badge">📸 Event Photos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add more student profiles as needed following the same format -->
+
+</div>
+
+<footer style="margin-top: 80px;">
+    <p style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">© G.A.T.E Student Council · Student-run</p>
+</footer>
+
+<script src="script.js" defer></script>
+<!-- Snow Toggle Button -->
+<button class="snow-toggle-btn" id="snowToggle" onclick="toggleSnow()">
+    <span class="snow-icon">❄️</span>
+    <span id="snowBtnText">Snow ON</span>
+</button>
+<script>
+// Snow Effect Script
+let snowEnabled = true;
+let snowInterval;
+
+function createSnowflake() {
+    if (!snowEnabled) return;
+    
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    snowflake.innerHTML = '❄';
+    snowflake.style.left = Math.random() * window.innerWidth + 'px';
+    snowflake.style.animationDuration = Math.random() * 5 + 8 + 's'; // 8-13 seconds (moderate speed)
+    snowflake.style.opacity = Math.random() * 0.6 + 0.3; // 0.3 to 0.9 opacity
+    snowflake.style.fontSize = Math.random() * 10 + 14 + 'px'; // 14-24px size
+    
+    document.getElementById('snowContainer').appendChild(snowflake);
+    
+    // Remove snowflake after animation completes
+    setTimeout(() => {
+        snowflake.remove();
+    }, parseFloat(snowflake.style.animationDuration) * 1000);
+}
+
+function startSnow() {
+    snowInterval = setInterval(createSnowflake, 200); // Create snowflake every 200ms
+}
+
+function stopSnow() {
+    clearInterval(snowInterval);
+    // Remove all existing snowflakes
+    const container = document.getElementById('snowContainer');
+    if (container) {
+        container.innerHTML = '';
+    }
+}
+
+function toggleSnow() {
+    snowEnabled = !snowEnabled;
+    const btnText = document.getElementById('snowBtnText');
+    const btn = document.getElementById('snowToggle');
+    
+    if (snowEnabled) {
+        btnText.textContent = 'Snow ON';
+        btn.style.background = 'linear-gradient(145deg, #7b3ecb, #5a2496)';
+        startSnow();
+    } else {
+        btnText.textContent = 'Snow OFF';
+        btn.style.background = 'linear-gradient(145deg, #5a2496, #4a1f6d)';
+        stopSnow();
+    }
+}
+
+// Initialize snow on page load
+if (snowEnabled) {
+    startSnow();
+}
+</script>
+
+<!-- Snow Container -->
+<div id="snowContainer"></div>
+</body>
+</html>

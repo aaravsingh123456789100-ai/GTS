@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - G.A.T.E Student Council</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        .signup-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 50px;
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            border-radius: 20px;
+            border: 4px solid #FFD24A;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .signup-header h2 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 48px;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .signup-header p {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .signup-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .signup-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 16px;
+            border: 3px solid #FFD24A;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .signup-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 210, 74, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .signup-card-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .signup-card h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 32px;
+            margin: 0 0 15px 0;
+        }
+
+        .signup-card p {
+            color: white;
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .signup-btn {
+            background: #FFD24A;
+            color: #6c24b0;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 210, 74, 0.3);
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 210, 74, 0.5);
+        }
+
+        .newsletter-section {
+            background: rgba(255, 210, 74, 0.1);
+            padding: 35px;
+            border-radius: 16px;
+            border: 2px solid #FFD24A;
+            margin-top: 30px;
+        }
+
+        .newsletter-section h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 32px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px;
+            border: 3px solid #FFD24A;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #4a1f6d;
+        }
+
+        .newsletter-form button {
+            padding: 14px 30px;
+            background: #FFD24A;
+            color: #6c24b0;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 210, 74, 0.5);
+        }
+
+        .volunteer-opportunities {
+            margin-top: 40px;
+        }
+
+        .volunteer-opportunities h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .opportunity-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .opportunity-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #FFD24A;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .opportunity-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .opportunity-info h4 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 22px;
+            margin: 0 0 8px 0;
+        }
+
+        .opportunity-info p {
+            color: white;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .opportunity-date {
+            background: #FFD24A;
+            color: #6c24b0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .signup-options {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .opportunity-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+        /* Floating Icons */
+    .floating-icon {
+        position: absolute;
+        font-size: 35px;
+        animation: floatIcon 4s ease-in-out infinite;
+        opacity: 0.4;
+        pointer-events: none;
+    }
+
+    @keyframes floatIcon {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-25px) rotate(15deg); }
+    }
+
+    .icon-1 { top: 180px; left: 6%; animation-delay: 0s; }
+    .icon-2 { top: 350px; right: 8%; animation-delay: 1s; }
+    .icon-3 { top: 550px; left: 10%; animation-delay: 2s; }
+    .icon-4 { top: 750px; right: 12%; animation-delay: 3s; }
+
+    /* Confetti Burst */
+    .confetti {
+        position: absolute;
+        color: #FFD24A;
+        font-size: 20px;
+        animation: confettiFall 5s linear infinite;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    @keyframes confettiFall {
+        0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(800px) rotate(720deg); }
+    }
+
+    .conf-1 { top: -50px; left: 15%; animation-delay: 0.5s; }
+    .conf-2 { top: -50px; left: 35%; animation-delay: 1.2s; }
+    .conf-3 { top: -50px; left: 55%; animation-delay: 1.9s; }
+    .conf-4 { top: -50px; left: 75%; animation-delay: 2.6s; }
+    .conf-5 { top: -50px; left: 25%; animation-delay: 3.3s; }
+    .conf-6 { top: -50px; left: 85%; animation-delay: 4s; }
+
+    /* Enhanced Signup Cards */
+    .signup-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #FFD24A, transparent);
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+    }
+
+    .signup-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    /* Opportunity Item Enhancement */
+    .opportunity-item::before {
+        content: "✨";
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .opportunity-item:hover::before {
+        opacity: 1;
+        left: 5px;
+    }
+
+    @media (max-width: 768px) {
+        .floating-icon, .confetti {
+            display: none;
+        }
+    }/* Snow Effect */
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        z-index: 9999;
+        user-select: none;
+        cursor: default;
+        animation: fall linear infinite;
+        color: white;
+        opacity: 0.8;
+        font-size: 1.2em;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+
+    /* Snow Toggle Button */
+    .snow-toggle-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(145deg, #7b3ecb, #5a2496);
+        color: white;
+        border: 3px solid #FFD24A;
+        padding: 12px 20px;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10000;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .snow-toggle-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(255, 210, 74, 0.4);
+        background: linear-gradient(145deg, #8b3edb, #6a2fa6);
+    }
+
+    .snow-toggle-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .snow-icon {
+        font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .snow-toggle-btn {
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+
+
+<body>
+    <!-- Floating Icons -->
+<div class="floating-icon icon-1">🎯</div>
+<div class="floating-icon icon-2">🤝</div>
+<div class="floating-icon icon-3">👑</div>
+<div class="floating-icon icon-4">🌟</div>
+
+<!-- Confetti -->
+<div class="confetti conf-1">🎊</div>
+<div class="confetti conf-2">🎉</div>
+<div class="confetti conf-3">⭐</div>
+<div class="confetti conf-4">✨</div>
+<div class="confetti conf-5">🎊</div>
+<div class="confetti conf-6">💫</div>
+
+<header class="header-with-image">
+    <img src="Gateschoollogo.png" alt="Logo" class="logo-image" onclick="location.href='Index.html'">
+    <div class="header-text-wrapper">
+        <img src="header-text.png" alt="G.A.T.E Student Council" class="header-text-image" onclick="location.href='Index.html'">
+    </div>
+</header>
+
+<nav class="nav-bar">
+    
+        <button class="nav-button hover-underline" onclick="location.href='Index.html'" style="margin-left: 5px;">Home</button>
+        <button class="nav-button hover-underline" onclick="location.href='About_Us.html'" style="margin-left: 5px;">About Us</button>
+        <button class="nav-button hover-underline" onclick="location.href='Presidents.html'" style="margin-left: 5px;">Presidents</button>
+        <button class="nav-button hover-underline" onclick="location.href='Announcements.html'" style="margin-left: 5px;">Announcements</button>
+        <button class="nav-button hover-underline" onclick="location.href='Events.html'" style="margin-left: 5px;">Events</button>
+        <button class="nav-button hover-underline" onclick="location.href='Contact.html'" style="margin-left: 5px;">Contact</button>
+        <button class="nav-button hover-underline" onclick="location.href='singh-up.html'" style="margin-left: 5px;">Sign up</button>
+    
+</nav>
+
+<section class="hero">
+    <h2 style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">Join Us!</h2>
+    <p>Get involved with Student Council activities and make a difference at G.A.T.E.</p>
+</section>
+
+<div class="signup-container">
+    <div class="signup-header">
+        <h2>Choose Your Path</h2>
+        <p>Select how you'd like to get involved with the Student Council</p>
+    </div>
+
+    <div class="signup-options">
+        <div class="signup-card" onclick="window.location.href='Presidents.html'">
+            <div class="signup-card-icon">👑</div>
+            <h3>Run for Office</h3>
+            <p>Lead the student body! Learn about becoming a president, vice president, or other council officer.</p>
+            <button class="signup-btn">Learn More</button>
+        </div>
+
+        <div class="signup-card" onclick="alert('Please contact us or visit our office to sign up as a volunteer!')">
+            <div class="signup-card-icon">🤝</div>
+            <h3>Volunteer</h3>
+            <p>Help with events, projects, and initiatives. No commitment required—volunteer when you can!</p>
+            <button class="signup-btn">Sign Up</button>
+        </div>
+    </div>
+
+    <div class="newsletter-section">
+        <h3>📬 Stay Updated!</h3>
+        <p style="text-align: center; color: white; font-size: 17px; margin-bottom: 20px;">
+            Subscribe to our newsletter for event updates, announcements, and exclusive opportunities.
+        </p>
+        <form class="newsletter-form" action="mailto:gatestudentcouncil@school.edu?subject=Newsletter Subscription" method="post">
+            <input type="email" name="email" placeholder="Enter your email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+
+    <div class="volunteer-opportunities">
+        <h3>🌟 Current Volunteer Opportunities</h3>
+        <div class="opportunity-list">
+            <div class="opportunity-item">
+                <div class="opportunity-info">
+                    <h4>Spirit Week Planning Committee</h4>
+                    <p>Help organize theme days, decorations, and activities for Spirit Week 2026</p>
+                </div>
+                <div class="opportunity-date">Feb 1-28</div>
+            </div>
+
+            <div class="opportunity-item">
+                <div class="opportunity-info">
+                    <h4>Spring Carnival Volunteers</h4>
+                    <p>Run game booths, help with setup/cleanup, and assist with fundraising</p>
+                </div>
+                <div class="opportunity-date">Apr 12</div>
+            </div>
+
+            <div class="opportunity-item">
+                <div class="opportunity-info">
+                    <h4>Community Service Projects</h4>
+                    <p>Join us for park cleanups, food drives, and local volunteer initiatives</p>
+                </div>
+                <div class="opportunity-date">Ongoing</div>
+            </div>
+
+            <div class="opportunity-item">
+                <div class="opportunity-info">
+                    <h4>Social Media Team</h4>
+                    <p>Create content, manage posts, and keep students informed about events</p>
+                </div>
+                <div class="opportunity-date">Ongoing</div>
+            </div>
+
+            <div class="opportunity-item">
+                <div class="opportunity-info">
+                    <h4>Event Photography</h4>
+                    <p>Capture memories at assemblies, fundraisers, and special events</p>
+                </div>
+                <div class="opportunity-date">As Needed</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 30px; background: rgba(255, 210, 74, 0.1); border-radius: 16px; border: 2px solid #FFD24A;">
+        <h3 style="color: #FFD24A; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-size: 28px; margin-top: 0;">Questions?</h3>
+        <p style="color: white; font-size: 18px; margin-bottom: 20px;">
+            Not sure where to start? We're here to help!
+        </p>
+        <button class="signup-btn" onclick="window.location.href='Contact.html'" style="font-size: 20px; padding: 16px 35px;">
+            Contact Us
+        </button>
+    </div>
+</div>
+
+<footer>
+    <p style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">© G.A.T.E Student Council · Student-run · Unofficial Website</p>
+</footer>
+
+<script src="script.js" defer></script>
+<!-- Snow Toggle Button -->
+<button class="snow-toggle-btn" id="snowToggle" onclick="toggleSnow()">
+    <span class="snow-icon">❄️</span>
+    <span id="snowBtnText">Snow ON</span>
+</button>
+<script>
+// Snow Effect Script
+let snowEnabled = true;
+let snowInterval;
+
+function createSnowflake() {
+    if (!snowEnabled) return;
+    
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+    snowflake.innerHTML = '❄';
+    snowflake.style.left = Math.random() * window.innerWidth + 'px';
+    snowflake.style.animationDuration = Math.random() * 5 + 8 + 's'; // 8-13 seconds (moderate speed)
+    snowflake.style.opacity = Math.random() * 0.6 + 0.3; // 0.3 to 0.9 opacity
+    snowflake.style.fontSize = Math.random() * 10 + 14 + 'px'; // 14-24px size
+    
+    document.getElementById('snowContainer').appendChild(snowflake);
+    
+    // Remove snowflake after animation completes
+    setTimeout(() => {
+        snowflake.remove();
+    }, parseFloat(snowflake.style.animationDuration) * 1000);
+}
+
+function startSnow() {
+    snowInterval = setInterval(createSnowflake, 200); // Create snowflake every 200ms
+}
+
+function stopSnow() {
+    clearInterval(snowInterval);
+    // Remove all existing snowflakes
+    const container = document.getElementById('snowContainer');
+    if (container) {
+        container.innerHTML = '';
+    }
+}
+
+function toggleSnow() {
+    snowEnabled = !snowEnabled;
+    const btnText = document.getElementById('snowBtnText');
+    const btn = document.getElementById('snowToggle');
+    
+    if (snowEnabled) {
+        btnText.textContent = 'Snow ON';
+        btn.style.background = 'linear-gradient(145deg, #7b3ecb, #5a2496)';
+        startSnow();
+    } else {
+        btnText.textContent = 'Snow OFF';
+        btn.style.background = 'linear-gradient(145deg, #5a2496, #4a1f6d)';
+        stopSnow();
+    }
+}
+
+// Initialize snow on page load
+if (snowEnabled) {
+    startSnow();
+}
+</script>
+
+<!-- Snow Container -->
+<div id="snowContainer"></div>
+</body>
+</html>

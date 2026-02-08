@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - G.A.T.E Student Council</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        .contact-page-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-left {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-intro {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 35px;
+            border-radius: 18px;
+            border: 3px solid #FFD24A;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+        }
+
+        .contact-intro h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .contact-intro p {
+            color: white;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .contact-methods {
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-method-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #FFD24A;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .contact-method-card:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .contact-icon {
+            font-size: 40px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .contact-method-info h4 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 22px;
+            margin: 0 0 8px 0;
+        }
+
+        .contact-method-info p {
+            color: white;
+            font-size: 16px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .faq-section {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 35px;
+            border-radius: 18px;
+            border: 3px solid #FFD24A;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+        }
+
+        .faq-section h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 210, 74, 0.2);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            color: #FFD24A;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        
+        .faq-answer {
+            color: white;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .contact-form-container {
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            padding: 40px;
+            border-radius: 18px;
+            border: 3px solid #FFD24A;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            height: fit-content;
+        }
+        
+        .contact-form-container h3 {
+            color: #FFD24A;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FFD24A;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 14px;
+            font-size: 16px;
+            border: 3px solid #FFD24A;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #4a1f6d;
+            font-family: Arial, Helvetica, sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FFD24A;
+            box-shadow: 0 0 15px rgba(255, 210, 74, 0.4);
+            transform: scale(1.02);
+        }
+        
+        .form-group textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .submit-button {
+            background: linear-gradient(145deg, #FFD24A, #f5c732);
+            color: #6c24b0;
+            border: none;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 16px 32px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 20px rgba(255, 210, 74, 0.3);
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 210, 74, 0.5);
+            background: linear-gradient(145deg, #f5c732, #FFD24A);
+        }
+        
+        .submit-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .response-time {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Error message styling */
+        .error {
+            color: #ff6b6b;
+            background-color: rgba(255, 107, 107, 0.1);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        /* Success message styling */
+        .success-message {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            border: 2px solid #4CAF50;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 1024px) {
+            .contact-page-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Floating Decorations */
+        .floating-star {
+            position: absolute;
+            color: #FFD24A;
+            font-size: 28px;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(8deg); }
+        }
+
+        .star-1 { top: 200px; left: 5%; animation-delay: 0s; }
+        .star-2 { top: 400px; right: 7%; animation-delay: 0.7s; }
+        .star-3 { top: 600px; left: 8%; animation-delay: 1.4s; }
+        .star-4 { top: 800px; right: 10%; animation-delay: 2.1s; }
+
+        /* Pulse Dots */
+        .pulse-dot {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #FFD24A;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+        }
+
+        .dot-1 { top: 250px; left: 10%; animation-delay: 0s; }
+        .dot-2 { top: 450px; right: 12%; animation-delay: 0.6s; }
+        .dot-3 { top: 650px; left: 15%; animation-delay: 1.2s; }
+        .dot-4 { top: 850px; right: 8%; animation-delay: 1.8s; }
+
+        /* Decorative Lines */
+        .decorative-line {
+            position: absolute;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD24A, transparent);
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .line-1 {
+            top: 180px;
+            left: 0;
+            right: 0;
+            width: 100%;
+        }
+
+        .line-2 {
+            top: 700px;
+            left: 0;
+            right: 0;
+            width: 100%;
+        }
+
+        /* Enhanced Form Elements */
+        .form-group {
+            position: relative;
+        }
+
+        .form-group::after {
+            content: "✨";
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus ~ ::after,
+        .form-group textarea:focus ~ ::after,
+        .form-group select:focus ~ ::after {
+            opacity: 1;
+            right: -35px;
+        }
+
+        /* Contact Method Card Enhancement */
+        .contact-method-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0;
+            background: rgba(255, 210, 74, 0.05);
+            transition: width 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .contact-method-card:hover::after {
+            width: 100%;
+        }
+
+        .contact-icon {
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .floating-star, .pulse-dot, .decorative-line {
+                display: none;
+            }
+        }
+        
+        /* Snow Effect */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            user-select: none;
+            cursor: default;
+            animation: fall linear infinite;
+            color: white;
+            opacity: 0.8;
+            font-size: 1.2em;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Snow Toggle Button */
+        .snow-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(145deg, #7b3ecb, #5a2496);
+            color: white;
+            border: 3px solid #FFD24A;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .snow-toggle-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 210, 74, 0.4);
+            background: linear-gradient(145deg, #8b3edb, #6a2fa6);
+        }
+
+        .snow-toggle-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .snow-icon {
+            font-size: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .snow-toggle-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Stars -->
+    <div class="floating-star star-1">⭐</div>
+    <div class="floating-star star-2">✨</div>
+    <div class="floating-star star-3">⭐</div>
+    <div class="floating-star star-4">✨</div>
+
+    <!-- Pulse Dots -->
+    <div class="pulse-dot dot-1"></div>
+    <div class="pulse-dot dot-2"></div>
+    <div class="pulse-dot dot-3"></div>
+    <div class="pulse-dot dot-4"></div>
+
+    <!-- Decorative Lines -->
+    <div class="decorative-line line-1"></div>
+    <div class="decorative-line line-2"></div>
+    
+    <header class="header-with-image">
+        <img src="Gateschoollogo.png" alt="Logo" class="logo-image" onclick="location.href='Index.html'">
+        <div class="header-text-wrapper">
+            <img src="Contact-Us.png" alt="Contact Us" class="header-text-image" onclick="location.href='Index.html'" style="width: 800px;">
+        </div>
+    </header>
+
+    <nav class="nav-bar" style="background-color: #6c24b0; margin-top: -15px;">
+        <button class="nav-button hover-underline" onclick="location.href='Index.html'" style="margin-left: 5px;">Home</button>
+        <button class="nav-button hover-underline" onclick="location.href='About_Us.html'" style="margin-left: 5px;">About Us</button>
+        <button class="nav-button hover-underline" onclick="location.href='Presidents.html'"style="margin-left: 5px;">Presidents</button>
+        <button class="nav-button hover-underline" onclick="location.href='Announcements.html'" style="margin-left: 5px;">Announcements</button>
+        <button class="nav-button hover-underline" onclick="location.href='Events.html'" style="margin-left: 5px;">Events</button>
+        <button class="nav-button hover-underline" onclick="location.href='Contact.html'" style="margin-left: 5px;">Contact</button>
+        <button class="nav-button hover-underline" onclick="location.href='singh-up.html'" style="margin-left: 5px;">Sign up</button>
+    </nav>
+
+    <section class="hero">
+        <h2 style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">Get In Touch</h2>
+        <p>We're here to listen! Whether you have questions, ideas, or feedback, we want to hear from you.</p>
+    </section>
+
+    <div class="contact-page-container">
+        <!-- LEFT SIDE: Contact Info & FAQ -->
+        <div class="contact-left">
+            <!-- Contact Methods -->
+            <div class="contact-intro">
+                <h3>📞 Ways to Reach Us</h3>
+                <p>Choose the method that works best for you! We're committed to responding to all inquiries.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-method-card">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-method-info">
+                            <h4>Email Us</h4>
+                            <p><strong>gate.student.council@gmail.com</strong><br>
+                            Best for detailed questions or suggestions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method-card">
+                        <div class="contact-icon">🏢</div>
+                        <div class="contact-method-info">
+                            <h4>Put Suggestions In Our Suggestion Box</h4>
+                            <p><strong>Right Outside The Old BusyBee Room</strong><br></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method-card">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-method-info">
+                            <h4>Talk to a Council Member</h4>
+                            <p>Find us at lunch or after school!<br>
+                            We're always happy to chat in person.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method-card">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-method-info">
+                            <h4>Social Media</h4>
+                            <p>Follow us for updates and announcements<br>
+                            DM us with quick questions!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h3>❓ Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How quickly will I get a response?</div>
+                    <div class="faq-answer">We typically respond within 2-3 business days. Urgent matters are prioritized.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Can I suggest an event or activity?</div>
+                    <div class="faq-answer">Absolutely! We love hearing your ideas. Use the form to submit suggestions, and we'll discuss them at our next meeting.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">How can I join Student Council?</div>
+                    <div class="faq-answer">Elections are held annually in May. Attend our information sessions in April to learn about running for office!</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Are council meetings open to all students?</div>
+                    <div class="faq-answer">Yes! Meetings are held every 2nd Wednesday during lunch in Room 205. Everyone is welcome.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Can I volunteer for events?</div>
+                    <div class="faq-answer">We'd love your help! Contact us or check announcements for volunteer opportunities.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Contact Form -->
+        <div class="contact-form-container">
+            <h3>✉️ Send Us a Message</h3>
+            
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                ✅ Thank you! Your message has been sent successfully. We'll get back to you within 2-3 business days.
+            </div>
+            
+            <!-- UPDATED FORM WITH FORMSUBMIT -->
+            <form class="contact-form" id="contactForm" action="https://formsubmit.co/aarav.singh123456789100@gmail.com" method="POST">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="New Contact Form Submission - G.A.T.E Student Council">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="http://127.0.0.1:3000/Pages/thank-you.html">
+                <!-- Honeypot for spam prevention -->
+                <input type="text" name="_honey" style="display:none">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="First_Name" placeholder="John" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="Last_Name" placeholder="Doe" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="grade">Grade Level</label>
+                        <select id="grade" name="Grade_Level">
+                            <option value="">Select Grade</option>
+                            <option value="2nd Grade">2nd Grade</option>
+                            <option value="3rd Grade">3rd Grade</option>
+                            <option value="4th Grade">4th Grade</option>
+                            <option value="5th Grade">5th Grade</option>
+                            <option value="6th Grade">6th Grade</option>
+                            <option value="7th Grade">7th Grade</option>
+                            <option value="8th Grade">8th Grade</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Message Type *</label>
+                        <select id="category" name="Message_Type" required>
+                            <option value="">Select Category</option>
+                            <option value="General Question">General Question</option>
+                            <option value="Event/Activity Suggestion">Event/Activity Suggestion</option>
+                            <option value="Feedback">Feedback</option>
+                            <option value="Volunteer Interest">Volunteer Interest</option>
+                            <option value="Concern/Complaint">Concern/Complaint</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" name="Subject" placeholder="What is this about?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message *</label>
+                    <textarea id="message" name="Message" placeholder="Tell us what's on your mind... The more details you provide, the better we can help!" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-button">Send Message 📨</button>
+                <div class="response-time">⏰ We typically respond within 2-3 business days</div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: bolder; letter-spacing: 3px;">© G.A.T.E Student Council · Student-run · Unofficial Website</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+    
+    <!-- Snow Toggle Button -->
+    <button class="snow-toggle-btn" id="snowToggle" onclick="toggleSnow()">
+        <span class="snow-icon">❄️</span>
+        <span id="snowBtnText">Snow ON</span>
+    </button>
+    
+    <script>
+        // Check if form was successfully submitted (from URL parameter)
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success') === 'true') {
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('contactForm').reset();
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Hide success message after 7 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                    // Clean URL
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }, 7000);
+            }
+        });
+
+        // Snow Effect Script
+        let snowEnabled = true;
+        let snowInterval;
+
+        function createSnowflake() {
+            if (!snowEnabled) return;
+            
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * window.innerWidth + 'px';
+            snowflake.style.animationDuration = Math.random() * 5 + 8 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.3;
+            snowflake.style.fontSize = Math.random() * 10 + 14 + 'px';
+            
+            document.getElementById('snowContainer').appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, parseFloat(snowflake.style.animationDuration) * 1000);
+        }
+
+        function startSnow() {
+            snowInterval = setInterval(createSnowflake, 200);
+        }
+
+        function stopSnow() {
+            clearInterval(snowInterval);
+            const container = document.getElementById('snowContainer');
+            if (container) {
+                container.innerHTML = '';
+            }
+        }
+
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            const btnText = document.getElementById('snowBtnText');
+            const btn = document.getElementById('snowToggle');
+            
+            if (snowEnabled) {
+                btnText.textContent = 'Snow ON';
+                btn.style.background = 'linear-gradient(145deg, #7b3ecb, #5a2496)';
+                startSnow();
+            } else {
+                btnText.textContent = 'Snow OFF';
+                btn.style.background = 'linear-gradient(145deg, #5a2496, #4a1f6d)';
+                stopSnow();
+            }
+        }
+
+        // Initialize snow on page load
+        if (snowEnabled) {
+            startSnow();
+        }
+    </script>
+
+    <!-- Snow Container -->
+    <div id="snowContainer"></div>
+</body>
+</html>
